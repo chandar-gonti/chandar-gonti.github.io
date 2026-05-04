@@ -1,0 +1,1046 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Chandar Gonti — Software Engineer specializing in distributed systems, embedded firmware, and AI/ML infrastructure on AWS and Azure." />
+<title>Chandar Gonti — Software Engineer</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400&family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --bg: #0c0a08;
+    --bg-elev: #15120e;
+    --surface: #1c1813;
+    --line: #2a2521;
+    --line-soft: #1f1b16;
+    --text: #f4ede0;
+    --text-muted: #9a9285;
+    --text-dim: #6b6358;
+    --accent: #f5b748;
+    --accent-soft: #c08c2e;
+    --accent-glow: rgba(245, 183, 72, 0.15);
+    --serif: "Fraunces", Georgia, serif;
+    --sans: "Manrope", -apple-system, sans-serif;
+    --mono: "JetBrains Mono", ui-monospace, monospace;
+    --max-width: 1280px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    font-weight: 300;
+    line-height: 1.6;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Grain overlay */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 100;
+    opacity: 0.04;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* Cursor light effect */
+  .cursor-light {
+    position: fixed;
+    width: 600px;
+    height: 600px;
+    border-radius: 50%;
+    background: radial-gradient(circle, var(--accent-glow) 0%, transparent 60%);
+    pointer-events: none;
+    z-index: 1;
+    transform: translate(-50%, -50%);
+    transition: opacity 0.4s ease;
+    will-change: transform;
+  }
+
+  /* Layout */
+  .container {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 0 32px;
+  }
+
+  /* ============ NAV ============ */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 50;
+    padding: 24px 32px;
+    backdrop-filter: blur(12px);
+    background: rgba(12, 10, 8, 0.6);
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.3s ease;
+  }
+  nav.scrolled { border-bottom-color: var(--line); }
+
+  .nav-inner {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .nav-logo {
+    font-family: var(--mono);
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    color: var(--text);
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--accent); }
+
+  .nav-links {
+    display: flex;
+    gap: 32px;
+    list-style: none;
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.05em;
+  }
+  .nav-links a {
+    color: var(--text-muted);
+    text-decoration: none;
+    transition: color 0.2s ease;
+    text-transform: uppercase;
+  }
+  .nav-links a:hover { color: var(--accent); }
+  .nav-links .num { color: var(--text-dim); margin-right: 6px; }
+
+  /* ============ HERO ============ */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    position: relative;
+    padding: 120px 0 80px;
+    overflow: hidden;
+  }
+
+  /* Animated grid background */
+  .grid-bg {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    opacity: 0.5;
+    background-image:
+      linear-gradient(var(--line-soft) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line-soft) 1px, transparent 1px);
+    background-size: 80px 80px;
+    mask-image: radial-gradient(ellipse at center, black 30%, transparent 80%);
+    -webkit-mask-image: radial-gradient(ellipse at center, black 30%, transparent 80%);
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+  }
+
+  .hero-meta {
+    display: flex;
+    gap: 24px;
+    margin-bottom: 56px;
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    opacity: 0;
+    animation: fadeUp 1s 0.2s ease forwards;
+  }
+  .hero-meta-item { display: flex; align-items: center; gap: 8px; }
+  .hero-meta-item::before {
+    content: "";
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 12px var(--accent);
+  }
+
+  .hero h1 {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: clamp(60px, 11vw, 168px);
+    line-height: 0.92;
+    letter-spacing: -0.04em;
+    margin-bottom: 40px;
+    font-variation-settings: "opsz" 144;
+  }
+  .hero h1 .line {
+    display: block;
+    overflow: hidden;
+  }
+  .hero h1 .line span {
+    display: inline-block;
+    transform: translateY(110%);
+    animation: revealUp 1.1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+  .hero h1 .line:nth-child(1) span { animation-delay: 0.4s; }
+  .hero h1 .line:nth-child(2) span { animation-delay: 0.55s; }
+  .hero h1 .italic { font-style: italic; color: var(--accent); font-weight: 300; }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    margin-top: 80px;
+    opacity: 0;
+    animation: fadeUp 1.2s 1s ease forwards;
+  }
+
+  .hero-tagline {
+    font-family: var(--serif);
+    font-size: 22px;
+    line-height: 1.4;
+    color: var(--text);
+    font-weight: 300;
+    max-width: 480px;
+  }
+  .hero-tagline em { color: var(--accent); font-style: italic; }
+
+  .hero-side {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    justify-self: end;
+    text-align: right;
+  }
+  .hero-side-item {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--text-dim);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+  .hero-side-item strong {
+    display: block;
+    color: var(--text);
+    font-family: var(--sans);
+    font-weight: 500;
+    font-size: 15px;
+    margin-top: 6px;
+    text-transform: none;
+    letter-spacing: 0;
+  }
+
+  .scroll-cue {
+    position: absolute;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--text-dim);
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    opacity: 0;
+    animation: fadeUp 1s 1.5s ease forwards, bob 2s 2.5s ease infinite;
+  }
+  .scroll-cue::after {
+    content: "";
+    display: block;
+    width: 1px;
+    height: 40px;
+    background: linear-gradient(var(--text-dim), transparent);
+    margin: 12px auto 0;
+  }
+
+  /* ============ SECTIONS ============ */
+  section { padding: 140px 0; position: relative; }
+
+  .section-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-bottom: 80px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--line);
+  }
+  .section-num {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--accent);
+    letter-spacing: 0.1em;
+  }
+  .section-title {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: clamp(36px, 5vw, 56px);
+    letter-spacing: -0.02em;
+    line-height: 1;
+  }
+  .section-title em { color: var(--accent); font-style: italic; }
+  .section-meta {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--text-dim);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+
+  /* ============ PROJECTS ============ */
+  .projects { display: flex; flex-direction: column; gap: 100px; }
+
+  .project {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 64px;
+    position: relative;
+  }
+
+  .project-visual {
+    position: relative;
+    aspect-ratio: 4/5;
+    background: var(--bg-elev);
+    border: 1px solid var(--line);
+    overflow: hidden;
+    transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .project:hover .project-visual { transform: translateY(-4px); border-color: var(--accent-soft); }
+
+  .project-visual::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(var(--line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size: 24px 24px;
+    opacity: 0.4;
+  }
+
+  .project-visual-inner {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 32px;
+  }
+
+  .project-tag {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--accent);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    align-self: flex-start;
+    padding: 6px 10px;
+    border: 1px solid var(--accent-soft);
+    border-radius: 2px;
+  }
+
+  .project-icon {
+    font-family: var(--serif);
+    font-size: clamp(80px, 12vw, 160px);
+    font-weight: 300;
+    line-height: 0.8;
+    color: var(--accent);
+    font-style: italic;
+    align-self: flex-end;
+    text-align: right;
+    opacity: 0.95;
+  }
+
+  .project-stack-floating {
+    position: absolute;
+    bottom: 32px;
+    left: 32px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    max-width: 60%;
+  }
+  .stack-pill {
+    font-family: var(--mono);
+    font-size: 9px;
+    padding: 4px 8px;
+    background: rgba(244, 237, 224, 0.06);
+    border: 1px solid var(--line);
+    color: var(--text-muted);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  .project-content { display: flex; flex-direction: column; justify-content: center; }
+
+  .project-meta-row {
+    display: flex;
+    gap: 24px;
+    margin-bottom: 24px;
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--text-dim);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  .project-meta-row span:not(:last-child)::after {
+    content: "·";
+    margin-left: 24px;
+    color: var(--text-dim);
+  }
+
+  .project h3 {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: clamp(28px, 3.6vw, 44px);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    margin-bottom: 24px;
+  }
+
+  .project-summary {
+    font-size: 17px;
+    line-height: 1.6;
+    color: var(--text);
+    margin-bottom: 32px;
+    font-weight: 300;
+    max-width: 560px;
+  }
+
+  .project-points {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-bottom: 32px;
+  }
+  .project-point {
+    display: flex;
+    gap: 16px;
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
+    font-size: 14px;
+    color: var(--text-muted);
+    line-height: 1.55;
+  }
+  .project-point-num {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--accent);
+    letter-spacing: 0.1em;
+    flex-shrink: 0;
+    padding-top: 2px;
+  }
+
+  .project-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--accent);
+    text-decoration: none;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    padding: 14px 0;
+    border-top: 1px solid var(--accent-soft);
+    border-bottom: 1px solid var(--accent-soft);
+    transition: gap 0.3s ease, color 0.2s ease;
+    align-self: flex-start;
+  }
+  .project-link:hover { gap: 20px; color: var(--text); }
+  .project-link svg { transition: transform 0.3s ease; }
+  .project-link:hover svg { transform: translateX(4px); }
+
+  /* ============ EXPERIENCE ============ */
+  .timeline { position: relative; }
+  .timeline::before {
+    content: "";
+    position: absolute;
+    left: 180px;
+    top: 0; bottom: 0;
+    width: 1px;
+    background: var(--line);
+  }
+
+  .exp-item {
+    display: grid;
+    grid-template-columns: 180px 1fr;
+    gap: 80px;
+    padding: 48px 0;
+    border-bottom: 1px solid var(--line-soft);
+    position: relative;
+  }
+  .exp-item::before {
+    content: "";
+    position: absolute;
+    left: 175px;
+    top: 60px;
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 0 4px var(--bg), 0 0 20px var(--accent);
+  }
+
+  .exp-date {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--text-dim);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding-top: 12px;
+  }
+
+  .exp-content { padding-left: 80px; }
+
+  .exp-company {
+    font-family: var(--serif);
+    font-size: 32px;
+    font-weight: 400;
+    line-height: 1.1;
+    margin-bottom: 4px;
+    letter-spacing: -0.01em;
+  }
+
+  .exp-role {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--accent);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 24px;
+  }
+  .exp-role::before { content: "// "; color: var(--text-dim); }
+
+  .exp-bullets {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    color: var(--text-muted);
+    font-size: 15px;
+    line-height: 1.6;
+    max-width: 700px;
+  }
+  .exp-bullets li {
+    list-style: none;
+    padding-left: 24px;
+    position: relative;
+  }
+  .exp-bullets li::before {
+    content: "—";
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+  }
+
+  /* ============ STACK ============ */
+  .stack-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1px;
+    background: var(--line);
+    border: 1px solid var(--line);
+  }
+
+  .stack-cell {
+    background: var(--bg);
+    padding: 40px;
+    transition: background 0.3s ease;
+  }
+  .stack-cell:hover { background: var(--bg-elev); }
+
+  .stack-label {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 20px;
+  }
+  .stack-label::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: var(--line);
+  }
+
+  .stack-items {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+    font-family: var(--serif);
+    font-weight: 300;
+    font-size: 18px;
+    line-height: 1.5;
+  }
+  .stack-items span {
+    color: var(--text);
+    transition: color 0.2s ease, transform 0.2s ease;
+    cursor: default;
+  }
+  .stack-items span:hover { color: var(--accent); font-style: italic; }
+
+  /* ============ CONTACT ============ */
+  .contact { padding: 160px 0 80px; text-align: center; }
+
+  .contact-eyebrow {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--accent);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 32px;
+  }
+
+  .contact h2 {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: clamp(48px, 9vw, 128px);
+    line-height: 0.95;
+    letter-spacing: -0.03em;
+    margin-bottom: 48px;
+  }
+  .contact h2 em { color: var(--accent); font-style: italic; }
+
+  .contact-email {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: clamp(28px, 4vw, 48px);
+    color: var(--text);
+    text-decoration: none;
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 8px;
+    transition: border-color 0.3s ease, color 0.2s ease;
+    display: inline-block;
+  }
+  .contact-email:hover { border-bottom-color: var(--accent); color: var(--accent); }
+
+  .contact-links {
+    display: flex;
+    justify-content: center;
+    gap: 48px;
+    margin-top: 80px;
+    font-family: var(--mono);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+  }
+  .contact-links a {
+    color: var(--text-muted);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: color 0.2s ease;
+  }
+  .contact-links a:hover { color: var(--accent); }
+  .contact-links a::before {
+    content: "→";
+    color: var(--text-dim);
+    transition: color 0.2s ease, transform 0.2s ease;
+  }
+  .contact-links a:hover::before { color: var(--accent); transform: translateX(4px); }
+
+  /* ============ FOOTER ============ */
+  footer {
+    padding: 40px 0;
+    border-top: 1px solid var(--line);
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--text-dim);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+  .footer-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  /* ============ ANIMATIONS ============ */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes revealUp {
+    to { transform: translateY(0); }
+  }
+  @keyframes bob {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(6px); }
+  }
+
+  /* Scroll-triggered reveal */
+  .reveal { opacity: 0; transform: translateY(40px); transition: opacity 0.9s ease, transform 0.9s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* ============ RESPONSIVE ============ */
+  @media (max-width: 900px) {
+    .container { padding: 0 24px; }
+    nav { padding: 16px 24px; }
+    .nav-links { gap: 16px; font-size: 11px; }
+    .nav-links a:not(.nav-cta) { display: none; }
+    .hero-grid { grid-template-columns: 1fr; gap: 48px; }
+    .hero-side { justify-self: start; text-align: left; }
+    .project { grid-template-columns: 1fr; gap: 40px; }
+    .project-visual { aspect-ratio: 16/10; }
+    .timeline::before { left: 8px; }
+    .exp-item { grid-template-columns: 1fr; gap: 16px; padding: 32px 0 32px 32px; }
+    .exp-item::before { left: 3px; top: 38px; }
+    .exp-content { padding-left: 0; }
+    .stack-grid { grid-template-columns: 1fr; }
+    section { padding: 80px 0; }
+    .contact-links { flex-direction: column; gap: 16px; }
+    .section-header { flex-direction: column; gap: 8px; align-items: flex-start; }
+  }
+</style>
+</head>
+<body>
+
+<div class="cursor-light" id="cursorLight"></div>
+
+<!-- ============ NAV ============ -->
+<nav id="nav">
+  <div class="nav-inner">
+    <a href="#top" class="nav-logo">cg<span>.</span></a>
+    <ul class="nav-links">
+      <li><a href="#work"><span class="num">01</span>Work</a></li>
+      <li><a href="#experience"><span class="num">02</span>Experience</a></li>
+      <li><a href="#stack"><span class="num">03</span>Stack</a></li>
+      <li><a href="#contact" class="nav-cta"><span class="num">04</span>Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="top">
+  <div class="grid-bg"></div>
+  <div class="container hero-content">
+    <div class="hero-meta">
+      <div class="hero-meta-item">Available for opportunities</div>
+      <div class="hero-meta-item">Austin · Texas · USA</div>
+      <div class="hero-meta-item">2026</div>
+    </div>
+
+    <h1>
+      <span class="line"><span>Chandar</span></span>
+      <span class="line"><span><em class="italic">Gonti.</em></span></span>
+    </h1>
+
+    <div class="hero-grid">
+      <p class="hero-tagline">
+        Software engineer building <em>distributed systems, embedded firmware,</em> and <em>AI-powered platforms</em> across AWS and Azure — currently shipping IoT infrastructure at Cisco.
+      </p>
+      <div class="hero-side">
+        <div class="hero-side-item">
+          Currently
+          <strong>Software Engineer at Cisco</strong>
+        </div>
+        <div class="hero-side-item">
+          Focus
+          <strong>AI Infrastructure · Cloud · Embedded Systems</strong>
+        </div>
+        <div class="hero-side-item">
+          Experience
+          <strong>4+ years</strong>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-cue">Scroll</div>
+</section>
+
+<!-- ============ WORK ============ -->
+<section id="work">
+  <div class="container">
+    <div class="section-header reveal">
+      <div>
+        <div class="section-num">01 / Selected Work</div>
+      </div>
+      <h2 class="section-title">Recent <em>projects</em></h2>
+      <div class="section-meta">2026 — present</div>
+    </div>
+
+    <div class="projects">
+
+      <article class="project reveal">
+        <div class="project-visual">
+          <div class="project-visual-inner">
+            <span class="project-tag">AWS · Machine Learning</span>
+            <span class="project-icon">e—</span>
+          </div>
+          <div class="project-stack-floating">
+            <span class="stack-pill">Python</span>
+            <span class="stack-pill">TensorFlow</span>
+            <span class="stack-pill">FastAPI</span>
+            <span class="stack-pill">Kinesis</span>
+            <span class="stack-pill">Terraform</span>
+          </div>
+        </div>
+        <div class="project-content">
+          <div class="project-meta-row">
+            <span>Personal Project</span>
+            <span>April 2026</span>
+            <span>Open Source</span>
+          </div>
+          <h3>Smart E-Commerce Recommendation &amp; Search Engine</h3>
+          <p class="project-summary">
+            A hybrid product recommendation system combining collaborative filtering with sentence-transformer embeddings, with semantic search and real-time clickstream ingestion — architected for sub-200ms p99 latency at scale.
+          </p>
+          <div class="project-points">
+            <div class="project-point">
+              <span class="project-point-num">01</span>
+              <span>Hybrid recommender (collaborative filtering + transformer embeddings) with cold-start fallback for unknown users.</span>
+            </div>
+            <div class="project-point">
+              <span class="project-point-num">02</span>
+              <span>Real-time clickstream pipeline via Kinesis, Lambda, and DynamoDB feeding semantic search on OpenSearch.</span>
+            </div>
+            <div class="project-point">
+              <span class="project-point-num">03</span>
+              <span>Full Terraform IaC, Docker containerization, and GitHub Actions CI for ECS Fargate deployment.</span>
+            </div>
+          </div>
+          <a href="https://github.com/chandar-gonti/ecommerce-recommendation-engine" target="_blank" rel="noopener" class="project-link">
+            View on GitHub
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
+          </a>
+        </div>
+      </article>
+
+      <article class="project reveal">
+        <div class="project-visual">
+          <div class="project-visual-inner">
+            <span class="project-tag">Azure · GenAI &amp; RAG</span>
+            <span class="project-icon">α—</span>
+          </div>
+          <div class="project-stack-floating">
+            <span class="stack-pill">.NET 8</span>
+            <span class="stack-pill">C#</span>
+            <span class="stack-pill">Azure OpenAI</span>
+            <span class="stack-pill">AI Search</span>
+            <span class="stack-pill">Bicep</span>
+          </div>
+        </div>
+        <div class="project-content">
+          <div class="project-meta-row">
+            <span>Personal Project</span>
+            <span>April 2026</span>
+            <span>Open Source</span>
+          </div>
+          <h3>AI-Powered Developer Productivity Assistant</h3>
+          <p class="project-summary">
+            A .NET 8 enterprise assistant that integrates with Azure DevOps and GitHub to summarize PRs, generate code review comments, and create unit tests — using Azure OpenAI (GPT-4o) with Retrieval-Augmented Generation over private repositories.
+          </p>
+          <div class="project-points">
+            <div class="project-point">
+              <span class="project-point-num">01</span>
+              <span>Hybrid vector + keyword search on Azure AI Search using text-embedding-3-large for grounded responses.</span>
+            </div>
+            <div class="project-point">
+              <span class="project-point-num">02</span>
+              <span>Responsible AI guardrails — Content Safety filtering, Managed Identity auth, structured Serilog logging.</span>
+            </div>
+            <div class="project-point">
+              <span class="project-point-num">03</span>
+              <span>Bicep IaC provisioning Azure OpenAI, AI Search, Cosmos DB, ACR — with full xUnit coverage and CI/CD.</span>
+            </div>
+          </div>
+          <a href="https://github.com/chandar-gonti/ai-dev-assistant-azure" target="_blank" rel="noopener" class="project-link">
+            View on GitHub
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
+          </a>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ EXPERIENCE ============ -->
+<section id="experience">
+  <div class="container">
+    <div class="section-header reveal">
+      <div>
+        <div class="section-num">02 / Career</div>
+      </div>
+      <h2 class="section-title">Selected <em>experience</em></h2>
+      <div class="section-meta">2021 — present</div>
+    </div>
+
+    <div class="timeline">
+
+      <div class="exp-item reveal">
+        <div class="exp-date">May 2024 — Now</div>
+        <div class="exp-content">
+          <h3 class="exp-company">Cisco</h3>
+          <div class="exp-role">Software Engineer · United States</div>
+          <ul class="exp-bullets">
+            <li>Led the embedded systems development lifecycle from design through mass production, improving system stability by 15%.</li>
+            <li>Developed and shipped production-grade IoT firmware meeting rigorous performance and security standards.</li>
+            <li>Automated provisioning across 50+ servers using Bash and Python — improved release efficiency by 30%.</li>
+            <li>Provided 24/7 operational support for distributed systems with 100+ nodes; reduced downtime by 20%.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="exp-item reveal">
+        <div class="exp-date">Sep 2021 — Nov 2023</div>
+        <div class="exp-content">
+          <h3 class="exp-company">Wipro</h3>
+          <div class="exp-role">Software Development Engineer · Hyderabad, India</div>
+          <ul class="exp-bullets">
+            <li>Designed RESTful APIs in Java + Spring Boot integrating with 10+ third-party services; reduced downtime by 25%.</li>
+            <li>Architected microservices on AWS (EC2, S3, RDS), reducing infrastructure costs while ensuring high availability.</li>
+            <li>Wrote automation in Bash, Python, SQL — cutting manual maintenance work by 40%.</li>
+            <li>Onboarded and mentored 3 new engineers on operational workflows and internal tooling.</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ STACK ============ -->
+<section id="stack">
+  <div class="container">
+    <div class="section-header reveal">
+      <div>
+        <div class="section-num">03 / Toolkit</div>
+      </div>
+      <h2 class="section-title">The <em>stack</em></h2>
+      <div class="section-meta">Daily drivers</div>
+    </div>
+
+    <div class="stack-grid reveal">
+      <div class="stack-cell">
+        <div class="stack-label">Languages</div>
+        <div class="stack-items">
+          <span>Python</span><span>C#</span><span>Java</span><span>C++</span><span>TypeScript</span><span>Go</span><span>Bash</span><span>SQL</span>
+        </div>
+      </div>
+      <div class="stack-cell">
+        <div class="stack-label">Cloud / Infrastructure</div>
+        <div class="stack-items">
+          <span>AWS</span><span>Azure</span><span>Terraform</span><span>Bicep</span><span>Docker</span><span>Kubernetes</span><span>GitHub Actions</span><span>Jenkins</span>
+        </div>
+      </div>
+      <div class="stack-cell">
+        <div class="stack-label">Backend / API</div>
+        <div class="stack-items">
+          <span>FastAPI</span><span>.NET 8</span><span>Spring Boot</span><span>Node.js</span><span>GraphQL</span><span>gRPC</span><span>Kafka</span>
+        </div>
+      </div>
+      <div class="stack-cell">
+        <div class="stack-label">AI / Machine Learning</div>
+        <div class="stack-items">
+          <span>Azure OpenAI</span><span>TensorFlow</span><span>PyTorch</span><span>Sentence-Transformers</span><span>Hugging Face</span><span>RAG</span><span>OpenCV</span>
+        </div>
+      </div>
+      <div class="stack-cell">
+        <div class="stack-label">Data / Storage</div>
+        <div class="stack-items">
+          <span>PostgreSQL</span><span>MySQL</span><span>DynamoDB</span><span>Cosmos DB</span><span>OpenSearch</span><span>Redis</span><span>MongoDB</span>
+        </div>
+      </div>
+      <div class="stack-cell">
+        <div class="stack-label">Practice</div>
+        <div class="stack-items">
+          <span>Distributed Systems</span><span>Microservices</span><span>CI/CD</span><span>IaC</span><span>Observability</span><span>Agile</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section class="contact" id="contact">
+  <div class="container">
+    <div class="reveal">
+      <div class="contact-eyebrow">04 / Get in touch</div>
+      <h2>Let's build <em>something</em><br>worth shipping.</h2>
+      <a href="mailto:gontichandar995@gmail.com" class="contact-email">gontichandar995@gmail.com</a>
+
+      <div class="contact-links">
+        <a href="https://github.com/chandar-gonti" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://linkedin.com/in/chandarg" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="tel:+15123003092">+1 (512) 300-3092</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="container footer-inner">
+    <div>© 2026 Chandar Gonti</div>
+    <div>Designed &amp; built · Austin, TX</div>
+  </div>
+</footer>
+
+<script>
+  // Cursor light follow
+  const cursorLight = document.getElementById('cursorLight');
+  let mouseX = window.innerWidth / 2;
+  let mouseY = window.innerHeight / 2;
+  let lightX = mouseX, lightY = mouseY;
+
+  document.addEventListener('mousemove', (e) => {
+    mouseX = e.clientX;
+    mouseY = e.clientY;
+  });
+
+  document.addEventListener('mouseleave', () => {
+    cursorLight.style.opacity = '0';
+  });
+  document.addEventListener('mouseenter', () => {
+    cursorLight.style.opacity = '1';
+  });
+
+  function animateLight() {
+    lightX += (mouseX - lightX) * 0.08;
+    lightY += (mouseY - lightY) * 0.08;
+    cursorLight.style.transform = `translate(${lightX}px, ${lightY}px) translate(-50%, -50%)`;
+    requestAnimationFrame(animateLight);
+  }
+  animateLight();
+
+  // Nav scroll state
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 40) nav.classList.add('scrolled');
+    else nav.classList.remove('scrolled');
+  });
+
+  // Reveal-on-scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -60px 0px' });
+
+  document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+
+  // Touch devices: hide cursor light
+  if ('ontouchstart' in window) {
+    cursorLight.style.display = 'none';
+  }
+</script>
+
+</body>
+</html>
